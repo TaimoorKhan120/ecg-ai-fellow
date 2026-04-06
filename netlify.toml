@@ -1,0 +1,9 @@
+[build]
+  command   = "node scripts/setup.js && npm run build:netlify"
+  publish   = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"

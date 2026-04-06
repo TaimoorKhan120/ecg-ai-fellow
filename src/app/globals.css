@@ -1,0 +1,144 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-top: env(safe-area-inset-top, 0px);
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-900;
+    padding-top: var(--safe-top);
+  }
+}
+
+@layer components {
+  /* ── Cards ─────────────────────────────────────────────────── */
+  .card {
+    @apply bg-white rounded-2xl shadow-sm border border-slate-100;
+  }
+
+  /* ── Buttons ────────────────────────────────────────────────── */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2
+           bg-brand-600 hover:bg-brand-700 active:bg-brand-800
+           text-white font-semibold rounded-xl
+           px-6 py-3.5 text-sm
+           transition-all duration-150
+           disabled:opacity-50 disabled:cursor-not-allowed
+           focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2
+           text-slate-600 hover:text-slate-900 hover:bg-slate-100 active:bg-slate-200
+           font-medium rounded-xl
+           px-5 py-3 text-sm
+           transition-all duration-150
+           focus:outline-none focus:ring-2 focus:ring-slate-300;
+  }
+
+  .btn-critical {
+    @apply inline-flex items-center justify-center gap-2
+           bg-critical-600 hover:bg-critical-700
+           text-white font-semibold rounded-xl
+           px-6 py-3.5 text-sm
+           transition-all duration-150
+           focus:outline-none focus:ring-2 focus:ring-critical-500 focus:ring-offset-2;
+  }
+
+  .btn-success {
+    @apply inline-flex items-center justify-center gap-2
+           bg-success-600 hover:bg-success-500
+           text-white font-semibold rounded-xl
+           px-6 py-3.5 text-sm
+           transition-all duration-150
+           focus:outline-none focus:ring-2 focus:ring-success-500 focus:ring-offset-2;
+  }
+
+  /* ── Form inputs ─────────────────────────────────────────────── */
+  .input {
+    @apply w-full rounded-xl border border-slate-200 bg-white
+           px-4 py-3 text-sm text-slate-900
+           placeholder:text-slate-400
+           focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent
+           transition-all duration-150;
+  }
+
+  /* ── Badges ──────────────────────────────────────────────────── */
+  .badge-critical {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold
+           bg-critical-100 text-critical-700;
+  }
+
+  .badge-warning {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold
+           bg-warning-100 text-warning-700;
+  }
+
+  .badge-success {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold
+           bg-success-100 text-success-700;
+  }
+
+  .badge-info {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold
+           bg-brand-100 text-brand-700;
+  }
+
+  /* ── Page layout ─────────────────────────────────────────────── */
+  .page-container {
+    @apply max-w-lg mx-auto px-4 pb-24;
+  }
+}
+
+/* ── ECG animation ───────────────────────────────────────────── */
+.ecg-path {
+  stroke-dasharray: 300;
+  animation: ecgDraw 3s linear infinite;
+}
+
+@keyframes ecgDraw {
+  0%   { stroke-dashoffset: 300; }
+  100% { stroke-dashoffset: 0; }
+}
+
+/* ── Pulse ring for STEMI alert ──────────────────────────────── */
+.pulse-ring {
+  animation: pulseRing 1.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+@keyframes pulseRing {
+  0%   { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.6); }
+  70%  { transform: scale(1);    box-shadow: 0 0 0 12px rgba(220, 38, 38, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+}
+
+/* ── Slide up fade ───────────────────────────────────────────── */
+.animate-slide-up {
+  animation: slideUp 0.35s ease-out both;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── iOS safe area bottom padding for nav ────────────────────── */
+.nav-safe {
+  padding-bottom: max(16px, var(--safe-bottom));
+}

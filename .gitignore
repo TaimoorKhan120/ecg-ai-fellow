@@ -1,0 +1,15 @@
+.next/
+node_modules/
+data/
+.env.local
+.env
+*.db
+*.sqlite
+.DS_Store
+
+# Local Netlify folder
+.netlify
+
+# Claude Code local settings (may contain API keys)
+.claude/settings.local.json
+deno.lock
